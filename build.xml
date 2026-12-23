@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project name="SmartVehicleRentalSystem" default="default" basedir=".">
+    <description>Builds and runs the Smart Vehicle Rental System.</description>
+    <import file="nbproject/build-impl.xml"/>
+
+    <target name="verify-svrs" depends="jar" description="Run the SVRS domain tests">
+        <mkdir dir="${build.test.classes.dir}"/>
+        <javac srcdir="${test.src.dir}" destdir="${build.test.classes.dir}"
+               source="${javac.source}" target="${javac.target}"
+               encoding="${source.encoding}" includeantruntime="false"
+               classpath="${build.classes.dir}"/>
+        <java classname="svrs.RentalSystemTest" fork="true" failonerror="true">
+            <classpath path="${build.test.classes.dir}:${build.classes.dir}"/>
+        </java>
+    </target>
+
+    <target name="verify-gui" depends="verify-svrs" description="Drive the Swing workflow on a graphical desktop">
+        <property name="svrs.evidence.dir" location="${dist.dir}/screenshots"/>
+        <java classname="svrs.RentalGuiTest" fork="true" failonerror="true">
+            <classpath path="${build.test.classes.dir}:${build.classes.dir}"/>
+            <arg file="${svrs.evidence.dir}"/>
+        </java>
+    </target>
+</project>
